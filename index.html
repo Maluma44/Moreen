@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090611" />
+    <title>Happy New Year 2027 · Mwarain &amp; Muuh</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <canvas id="floatingHearts" aria-hidden="true"></canvas>
+    <canvas id="goldenParticles" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="storyNavigation">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Cheza muziki wa mapenzi">
+        <span class="music-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span id="musicLabel">Cheza muziki</span>
+      </button>
+      <button class="countdown-mini" id="miniCountdown" type="button" aria-label="Sogeza hadi countdown">
+        <span id="miniDays">365</span>
+        <small>Days to cherish</small>
+      </button>
+    </header>
+
+    <nav class="story-navigation" id="storyNavigation" aria-hidden="true">
+      <div class="navigation-card">
+        <div class="navigation-heading">
+          <span>Our Love Story ❤️</span>
+          <small>A journey written with love</small>
+        </div>
+        <a href="#welcome" data-section="welcome"><span>Welcome</span><b aria-hidden="true">♡</b></a>
+        <a href="#loveJourney" data-section="loveJourney"><span>Our Journey</span><b aria-hidden="true">☔</b></a>
+        <a href="#memories" data-section="memories"><span>Memories</span><b aria-hidden="true">▣</b></a>
+        <a href="#whySpecial" data-section="whySpecial"><span>Why I Love You</span><b aria-hidden="true">♡</b></a>
+        <a href="#our-story" data-section="our-story"><span>My Promises</span><b aria-hidden="true">♥</b></a>
+        <a href="#ourFuture" data-section="ourFuture"><span>Our Future</span><b aria-hidden="true">✦</b></a>
+        <a href="#loveLetter" data-section="loveLetter"><span>My Letter</span><b aria-hidden="true">✉</b></a>
+        <a href="#finale" data-section="finale"><span>New Year Surprise</span><b aria-hidden="true">✧</b></a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="welcome active" id="welcome" aria-label="Welcome - A Special Message">
+        <div class="welcome-orbit orbit-one"></div>
+        <div class="welcome-orbit orbit-two"></div>
+        <div class="welcome-card">
+          <p class="eyebrow">Welcome - A Special Message</p>
+          <div class="wax-seal" aria-hidden="true">
+            <span>♥</span>
+          </div>
+          <h1>Mwarain 🌧️ &amp; Muuh</h1>
+          <p class="welcome-copy">
+            Hello Mwarain ❤️, kuna kitu nataka ujue.<br />
+            <span>Kuna mtu ambae amekuwa sehemu ya safari yangu, mtu ambae amenipa kumbukumbu ambazo sitaki kuzisahau. Na mtu huyo ni wewe.</span>
+          </p>
+          <button class="open-button" id="openButton" type="button">
+            <span>Open Our Story</span>
+            <b aria-hidden="true">→</b>
+          </button>
+        </div>
+      </section>
+
+      <div class="surprise" id="surprise">
+        <section class="hero section-shell" id="hero">
+          <p class="eyebrow reveal">Happy New Year 2027</p>
+          <h2 class="hero-title reveal">Mwaka Mpya<br /><em>Wa Upendo</em></h2>
+          <p class="hero-love-name reveal">Mwarain 🌧️ &amp; Muuh</p>
+
+          <div class="love-message reveal" aria-label="Ujumbe wa mwaka mpya">
+            <p class="love-message-label">Ujumbe maalum kwako</p>
+            <div class="typing-shell">
+              <p class="typing-text" id="typingText" aria-live="polite"></p>
+              <span class="typing-cursor" id="typingCursor" aria-hidden="true"></span>
+            </div>
+            <button class="replay-message" id="replayMessage" type="button">
+              <span aria-hidden="true">↻</span>
+              <span>Soma ujumbe wangu tena</span>
+            </button>
+          </div>
+          <p class="hero-date reveal">Desemba 31 · Saa 11:59 Usiku</p>
+
+          <div class="countdown reveal" aria-label="Countdown ya mwaka mpya">
+            <div><strong id="days">00</strong><span>Days</span></div>
+            <i>:</i>
+            <div><strong id="hours">00</strong><span>Hours</span></div>
+            <i>:</i>
+            <div><strong id="minutes">00</strong><span>Minutes</span></div>
+            <i>:</i>
+            <div><strong id="seconds">00</strong><span>Seconds</span></div>
+          </div>
+
+          <div class="year-mark reveal">
+            <span></span>
+            <strong id="newYear">2027</strong>
+            <span></span>
+          </div>
+        </section>
+
+        <section class="letter section-shell" id="letter">
+          <article class="letter-card reveal">
+            <div class="letter-flower" aria-hidden="true">✦</div>
+            <p class="eyebrow">Kwa Mwarain, kutoka kwa moyo wangu</p>
+            <h2>Mwaka mpya,<br /><em>upendo mpya</em></h2>
+            <p>Mwarain 🌧️, ninakutakia mwaka mpya wa afya, amani, furaha na baraka tele. Asante kwa kuwa sehemu ya safari yangu na kwa kila kumbukumbu uliyonipa.</p>
+            <p>Naomba mwaka wa 2027 utuongezee uelewano, uvumilivu na nguvu ya kuendelea kujenga ndoto zetu pamoja.</p>
+            <p class="love-declaration">Ninakupenda sana, na ninathamini uwepo wako katika maisha yangu.</p>
+            <p>Nakutamani kila siku ya mwaka huu iwe imejaa tabasamu, matumaini na sababu za kushukuru.</p>
+            <p>Umbali wetu usitengane na tusipo ndani ya hali sawa, tukumbukane kwamba upendo wetu ni zaidi ya umbali. Tuendelee kujenga misingi ya uvumilivu, uaminifu na matumaini.</p>
+            <p>Tujitahidi katika masomo yetu, tuwe na nidhamu, tumuombe Mungu atuelekeze, na tuweke juhudi zetu pamoja na sala ili ndoto zetu ziweze kutimia.</p>
+            <p>Tusimuache Mungu katika mipango yetu, katika furaha na changamoto. Tuendelee kumtegemea, kumshukuru na kumwomba atulinde, atuunganishe na kutuongoza katika mwaka mpya.</p>
+            <span class="signature">Kwa upendo wangu wote, Muuh ❤️</span>
+          </article>
+        </section>
+
+        <section class="journey section-shell" id="loveJourney">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Our Love Journey</p>
+            <h2>Historia ya Mahusiano Yetu</h2>
+            <p class="story-intro">Kuanzia tulipokutana shuleni Advance, hadi siku za mvua na radi, tunahifadhi kila kumbukumbu yenye picha, tarehe na hisia zetu.</p>
+          </div>
+
+          <div class="love-timeline" id="loveTimeline">
+            <article class="timeline-memory reveal">
+              <div class="timeline-image rain-placeholder">
+                <img src="assets/IMG-20261231-WA0011.jpg" alt="Picha ya kumbukumbu ya 2026" />
+                <span>01</span>
+              </div>
+              <div class="timeline-copy">
+                <time>Advance School · Mwanzo wetu</time>
+                <h3>Tulivyokutana</h3>
+                <p>Tulikutana shuleni Advance, na safari yetu ya mahusiano ilianzia hapo. Kila jambo lilianza kwa urahisi, lakini kilichokuwa mbele yetu kilikuwa cha thamani.</p>
+              </div>
+            </article>
+            <article class="timeline-memory reveal">
+              <div class="timeline-image rain-placeholder">
+                <img src="assets/IMG-20261231-WA0012.jpg" alt="Picha ya kumbukumbu ya 2026" />
+                <span>02</span>
+              </div>
+              <div class="timeline-copy">
+                <time>Siku ya mvua kali</time>
+                <h3>Mwanzo wa Mahusiano</h3>
+                <p>Mwanzo wa mahusiano yetu ulikuwa siku ya mvua kali na nguumo za radi. Hata katika sauti ya dhoruba, moyo wangu ulipata utulivu na wewe.</p>
+              </div>
+            </article>
+            <article class="timeline-memory reveal">
+              <div class="timeline-image rain-placeholder">
+                <img src="assets/IMG-20261231-WA0014.jpg" alt="Picha ya kumbukumbu ya 2026" />
+                <span>03</span>
+              </div>
+              <div class="timeline-copy">
+                <time>Siku ya mvua ilipo nyesha</time>
+                <h3>First Special Moment</h3>
+                <p>Siku mvua ilipo nyesha, tulipata hisia maalum tulizoziweka katika moyo wetu. Ilikuwa kumbukumbu ya kwanza ya furaha na upendo wetu.</p>
+              </div>
+            </article>
+            <article class="timeline-memory reveal">
+              <div class="timeline-image rain-placeholder">
+                <img src="assets/IMG-20261231-WA0017.jpg" alt="Picha ya kumbukumbu ya 2026" />
+                <span>04</span>
+              </div>
+              <div class="timeline-copy">
+                <time>Best Memories · Milele</time>
+                <h3>Nyakati Zetu Bora</h3>
+                <p>Nyakati bora ni zile tulizofurahia pamoja, tulizosikilizana, tulizovumilia na tulizojenga ndoto. Kila kumbukumbu ni sehemu ya upendo wetu.</p>
+              </div>
+            </article>
+          </div>
+
+          <form class="journey-form reveal" id="journeyForm">
+            <div>
+              <label for="memoryTitle">Kichwa cha kumbukumbu</label>
+              <input id="memoryTitle" name="title" type="text" maxlength="80" placeholder="Mfano: Siku mvua ilipo nyesha" required />
+            </div>
+            <div>
+              <label for="memoryDate">Tarehe</label>
+              <input id="memoryDate" name="date" type="date" required />
+            </div>
+            <div>
+              <label for="memoryText">Maelezo mafupi</label>
+              <textarea id="memoryText" name="memory" rows="4" maxlength="1000" placeholder="Andika kumbukumbu, hisia na maana yake kwenu..." required></textarea>
+            </div>
+            <div>
+              <label for="memoryImage">Picha ya kumbukumbu</label>
+              <input id="memoryImage" name="image" type="file" accept="image/*" required />
+            </div>
+            <button type="submit">Hifadhi kumbukumbu</button>
+            <p class="journey-status">Nakupenda sana Mwarain. Naomba tuishi wote daima, tuvumiliane katika kila hali.</p>
+            <p class="journey-status" id="journeyStatus" aria-live="polite"></p>
+          </form>
+
+          <div class="saved-memories reveal" id="savedMemories" aria-live="polite"></div>
+        </section>
+
+        <section class="memories section-shell" id="memories">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Our Beautiful Moments</p>
+            <h2>Nyakati Zetu Zilizokuwa Zuri</h2>
+            <p class="story-intro">Chagua picha, bonyeza ili kuitazama kubwa, na uhifadhi ujumbe mfupi wa kumbukumbu hiyo.</p>
+          </div>
+
+          <form class="moment-form reveal" id="momentForm">
+            <div>
+              <label for="momentTitle">Jina la kumbukumbu</label>
+              <input id="momentTitle" type="text" maxlength="80" placeholder="Mfano: Siku ya mvua" required />
+            </div>
+            <div>
+              <label for="momentMessage">Ujumbe mfupi</label>
+              <textarea id="momentMessage" rows="3" maxlength="300" placeholder="Andika maana ya picha hii kwako..." required></textarea>
+            </div>
+            <div>
+              <label for="momentImage">Picha</label>
+              <input id="momentImage" type="file" accept="image/*" required />
+            </div>
+            <button type="submit">Ongeza kumbukumbu</button>
+          </form>
+
+          <div class="gallery moment-gallery" id="momentGallery"></div>
+          <p class="replace-note reveal">Bonyeza picha yoyote ili kuiona kubwa na kusoma ujumbe wake.</p>
+        </section>
+
+        <section class="special section-shell" id="whySpecial">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Why You Are Special</p>
+            <h2>Kwa Nini Wewe ni wa Kipekee</h2>
+            <p class="story-intro">Kila kitu kidogo kwako kina maana, na moyo wangu unaipenda kila sehemu ya wewe.</p>
+          </div>
+          <div class="special-grid">
+            <article class="special-card reveal"><span>01</span><h3>I Love Your Smile</h3><p>Tabasamu lako huleta mwanga, amani na furaha katika siku zangu.</p></article>
+            <article class="special-card reveal"><span>02</span><h3>You Make Me Happy</h3><p>I love because you make me feel happy. Uwepo wako unabadilisha wakati wa kawaida kuwa wa kipekee.</p></article>
+            <article class="special-card reveal"><span>03</span><h3>Your Presence Matters</h3><p>I appreciate your presence in my life. Thamani yako ni kubwa kuliko maneno ninayoweza kueleza.</p></article>
+            <article class="special-card reveal"><span>04</span><h3>Beautiful Moments</h3><p>I love the beautiful moments we create together, na natamani tuendelee kuunda zaidi.</p></article>
+          </div>
+          <div class="unsaid reveal">
+            <p class="eyebrow">Things I May Not Say Every Day, But I Want You to Know...</p>
+            <h3>Nakupenda, nakuthamini na ninashukuru kwa wewe.</h3>
+            <p>Labda sisemi kila siku, lakini moyo wangu hujua kwamba wewe ni sehemu muhimu ya maisha yangu. Nahitaji tuishi pamoja daima, tuvumiliane katika kila hali na tuchague upendo wetu kila siku.</p>
+          </div>
+        </section>
+
+        <section class="promises section-shell" id="our-story">
+          <div class="section-heading reveal">
+            <p class="eyebrow">My Promise to You</p>
+            <h2>Ahadi Zangu Kwako</h2>
+            <p class="story-intro">Bonyeza bahasha ya upendo na ufungue ahadi zangu kwako.</p>
+          </div>
+          <div class="envelope-wrapper reveal" id="envelopeWrapper">
+            <button class="envelope" id="promiseEnvelope" type="button" aria-expanded="false" aria-label="Open promise envelope">
+              <span class="envelope-flap"></span>
+              <span class="envelope-back"></span>
+              <span class="envelope-letter"><b>My Promise to You</b></span>
+              <span class="envelope-front"></span>
+              <span class="envelope-seal">♥</span>
+            </button>
+            <p class="envelope-hint">Gusa bahasha kufungua ahadi zangu</p>
+          </div>
+          <div class="promise-letter" id="promiseLetter" aria-hidden="true">
+            <ol>
+              <li>I promise to keep respecting you.</li>
+              <li>I promise to listen and understand you.</li>
+              <li>I promise to communicate even when things are difficult.</li>
+              <li>I promise to appreciate your effort.</li>
+              <li>I promise to marry you.</li>
+              <li>I promise to grow with you, not complete with you.</li>
+            </ol>
+            <p class="promise-signature">Na ahadi hizi, ninachagua wewe kila siku. ❤️</p>
+          </div>
+        </section>
+
+        <section class="future section-shell" id="ourFuture">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Our Future</p>
+            <h2>Ndoto na Malengo ya 2027</h2>
+            <p class="story-intro">Tunagawanya ndoto zetu katika maeneo muhimu ya maisha ili tukue pamoja, kwa busara na kwa upendo.</p>
+          </div>
+
+          <div class="goal-grid">
+            <article class="goal-card reveal"><span>01 · Love</span><h3>Upendo</h3><p>Kuchagua upendo kila siku, kuonyesha heshima na kuunda kumbukumbu za furaha pamoja.</p></article>
+            <article class="goal-card reveal"><span>02 · Communication</span><h3>Mawasiliano</h3><p>Kusikilizana kwa upendo, kuzungumza ukweli kwa heshima na kutatua changamoto kwa umoja.</p></article>
+            <article class="goal-card reveal"><span>03 · Happiness</span><h3>Furaha</h3><p>Kujenga furaha ndogo za kila siku, kuunga mkono ndoto na kuishi kwa shukrani.</p></article>
+            <article class="goal-card reveal"><span>04 · Personal Growth</span><h3>Ukuaji wa Kibinafsi</h3><p>Kujifunza, kujiendeleza, kukuza nidhamu na kuwa bora katika kila eneo la maisha.</p></article>
+            <article class="goal-card reveal"><span>05 · Financial Goals</span><h3>Malengo ya Kifedha</h3><p>Kuweka bajeti, kuokoa kwa makusudi na kupanga uwekezaji wa mustakabali wetu.</p></article>
+            <article class="goal-card reveal"><span>06 · Future</span><h3>Mustakabali</h3><p>Kujenga nyumba ya amani, kuendeleza ndoto zetu na kuandaa maisha ya pamoja yenye maana.</p></article>
+          </div>
+
+          <div class="bucket-list reveal">
+            <div>
+              <p class="eyebrow">Our 2027 Bucket List</p>
+              <h3>Vitu Tunavyotaka Kuyafanya Pamoja</h3>
+            </div>
+            <ul>
+              <li><span>✓</span><p>Kusafiri na kuunda kumbukumbu mpya.</p></li>
+              <li><span>✓</span><p>Kufanya tarehe ya kawaida ya upendo kila mwezi.</p></li>
+              <li><span>✓</span><p>Kujifunza kitu kipya pamoja.</p></li>
+              <li><span>✓</span><p>Kufanya mipango ya kifedha na kuokoa pamoja.</p></li>
+              <li><span>✓</span><p>Kujenga ndoto ya familia na mustakabali wetu.</p></li>
+              <li><span>✓</span><p>Kufurahia kila hatua ya safari yetu ya 2027.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="letter-experience section-shell" id="loveLetter">
+          <div class="section-heading reveal">
+            <p class="eyebrow">A Letter to Mwarain</p>
+            <h2>Barua Kwa Mwarain 🌧️</h2>
+            <p class="story-intro">Barua hii itafunguka taratibu, kama barua halisi, ili kila neno liwe na wakati wake.</p>
+          </div>
+          <button class="letter-envelope reveal" id="letterEnvelope" type="button" aria-expanded="false" aria-label="Open letter to Mwarain">
+            <span class="letter-envelope-back"></span>
+            <span class="letter-envelope-flap"></span>
+            <span class="letter-envelope-paper">
+              <small>Kwa Mwarain 🌧️</small>
+              <strong>Barua ya moyo wangu</strong>
+            </span>
+            <span class="letter-envelope-front"></span>
+            <span class="letter-envelope-seal">♥</span>
+          </button>
+          <div class="opened-letter reveal" id="openedLetter" aria-hidden="true">
+            <p class="letter-date">Mwaka Mpya 2027</p>
+            <p>My dear Mwarain,</p>
+            <p>Ninakushukuru kwa mwaka ulio pita, japo ulikuwa mgumu sana. Changamoto zake zilitufundisha uvumilivu, na furaha zake zilituonyesha thamani ya kuwa pamoja. Shukrani kwa moyo wako, uwepo wako na kila hatua uliyotembea nami.</p>
+            <p>Naomba msamaha pale ambapo nimekosea, pale ambapo sijakuelewa, au pale ambapo maneno au vitendo vyangu vilikuumiza. Ninathamini sana na ninakutaka ujue kwamba makosa yangu si kwa sababu sijakupenda, bali ni sehemu ya safari ya kujifunza na kukua.</p>
+            <p>Thamani yako kwangu ni kubwa. Wewe ni utulivu, furaha, shinikizo la moyo wangu na mtu ninayeweza kumshirikisha ndoto, hofu na matumaini yangu. Nawathamini tabasamu lako, moyo wako na uwepo wako katika maisha yangu.</p>
+            <p>Ninachotamani kuboresha ni jinsi ninavyowasiliana, kusikiliza kwa umakini, kutatua zaidi kuliko kujibu na kuonesha upendo wangu kwa vitendo na si maneno pekee. Ninaahidi kuendelea kukua, kuwa mvumilivu zaidi na kumtendea wewe kwa heshima na uaminifu.</p>
+            <p>Mwaka huu mpya nina matumaini ya maisha ya amani, furaha, kuelewana na ndoto tunazojenga pamoja. Natamani 2027 iwe mwaka wa ahadi zetu, malengo yetu na upendo unaokua kila siku.</p>
+            <p class="opened-letter-signature">Kwa upendo wangu wote,<br />Muuh ❤️</p>
+          </div>
+        </section>
+
+        <section class="finale section-shell" id="finale">
+          <div class="finale-content reveal">
+            <p class="eyebrow">Happy New Year 2027</p>
+            <h2>Happy New Year<br /><em>2027</em></h2>
+            <p>Mwarain 🌧️ &amp; Muuh — upendo wetu unaanza sura mpya.</p>
+            <button class="heart-button" id="heartButton" type="button" aria-label="Onyesha mshangao wa mwaka mpya">
+              <span>♥</span>
+            </button>
+            <div class="final-message" id="finalMessage" role="status" aria-live="polite">
+              <strong>Mwarain 🌧️ &amp; Muuh</strong>
+              <span>Heritage ya upendo wetu inaendelea</span>
+              <button class="continue-story" id="continueStory" type="button">Replay Our Story</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell love-story-chapter" id="loveStoryChapter" aria-hidden="true">
+          <div class="chapter-content reveal">
+            <p class="eyebrow">A New Year Love Experience · 2027</p>
+            <h2>Happy New Year<br /><em>Mwarain 🌧️ &amp; Muuh</em></h2>
+            <p class="chapter-intro">Mwaka Mpya 2027 ni mwanzo wa sura mpya ya upendo wetu. Moyo wangu unapenda wewe, hutamani furaha nawe na kuendelea kujenga maisha yetu pamoja.</p>
+            <div class="chapter-grid">
+              <article>
+                <span>01</span>
+                <h3>Anathaminiwa katika maisha yangu</h3>
+                <p>Uwepo wako ni zawadi ya thamani katika maisha yangu, na ninathamini upendo, heshima na furaha unayokuleta.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Sijasahau safari tuliyopitia pamoja</h3>
+                <p>Sijaisahau safari tuliyopitia pamoja: furaha, maumivu, changamoto na mafanikio yaliyotujenga na kutuletea karibu zaidi.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Najivunia kuwa nae</h3>
+                <p>Najivunia kuwa nawe, kwa tabia yako, uvumilivu wako, ndoto zako na upendo unaoendelea kuonyesha kila siku.</p>
+              </article>
+              <article>
+                <span>04</span>
+                <h3>Mipango na malengo ya pamoja</h3>
+                <p>Tuna mipango na malengo ya pamoja ya elimu, familia, maisha ya amani na ndoto tunayotaka kuzitimiza kwa kushirikiana.</p>
+              </article>
+              <article>
+                <span>05</span>
+                <h3>Kujenga mahusiano yetu</h3>
+                <p>Nahitaji kuendelea kujenga mahusiano yetu katika mwaka mpya kwa uaminifu, kusikilizana, kusamehe na kuchagua upendo kila siku.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
